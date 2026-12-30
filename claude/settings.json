@@ -61,7 +61,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "sh ~/.claude/plugins/data/ps-agent-kit/bin/rust-bin statusline",
+    "command": "sh ~/.claude/plugins/data/ps-harness/bin/rust-bin statusline",
     "padding": 0
   },
   "skipWorkflowUsageWarning": true,

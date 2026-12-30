@@ -7,10 +7,10 @@
 //! result and changes nothing. `dots update` (macOS) checks every package manager and installs
 //! the updates in one run.
 
-pub mod agent_kit;
 pub mod ask;
 pub mod doctor;
 pub mod git;
+pub mod harness;
 pub mod install;
 pub mod java;
 pub mod leak;
@@ -306,7 +306,7 @@ pub fn main() -> i32 {
     // links. Before its first session it has no binaries, and this only says so.
     if os::have("opencode") || os::home().join(".config").join("opencode").is_dir() {
         let oc = ["opencode", "--profile", profile.as_str()];
-        if !agent_kit::agent_config(&os::home(), &oc) {
+        if !harness::agent_config(&os::home(), &oc) {
             warn("agent-config opencode (ps plugin) reported an issue, see above");
         }
     }
@@ -524,8 +524,8 @@ fn claude_config(repo: &Path, profile: Profile) {
     }
     // The rules, presets, skills, agents, output styles, hooks and status line come from the ps
     // plugin. Install it, and drop the old links into claude/ so nothing loads twice.
-    agent_kit::ensure_plugin();
-    agent_kit::drop_old_links(repo, &os::home());
+    harness::ensure_plugin();
+    harness::drop_old_links(repo, &os::home());
     if verbose() {
         info(&format!(
             "presets: {} (the ps plugin reads PRESETS)",

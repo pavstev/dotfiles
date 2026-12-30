@@ -285,7 +285,7 @@ check "bash -n on every shell script" '
   done; exit $rc'
 
 # The AI harness (rules, skills, guard, Cursor and Opencode config) is the ps plugin
-# (pavstev/agent-kit), with its own tests.
+# (pavstev/harness), with its own tests.
 
 # ---- 5. result ---------------------------------------------------------------
 if (( fails == 0 )); then

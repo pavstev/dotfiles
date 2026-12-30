@@ -7,7 +7,7 @@ For a guided tour of the skills, agents and guard hooks, see [the story page](ht
 |------|-----------------|
 | [Install](install.md) | How do I set up macOS, Linux or Windows, check it, use several machines and update? |
 | [Features](features.md) | Why this repo, what tools are inside, what are the daily commands and shortcuts? |
-| [AI agents](https://github.com/pavstev/agent-kit) | The ps plugin (pavstev/agent-kit): skills, agents, presets, guard checks, the Cursor and Opencode ports. |
+| [AI agents](https://github.com/pavstev/harness) | The ps plugin (pavstev/harness): skills, agents, presets, guard checks, the Cursor and Opencode ports. |
 | [Platforms](platforms.md) | What is different on Linux and Windows, and how do I test them? |
 | [Customize](customize.md) | How do I change things, set the looks, or uninstall? |
 | [Troubleshooting](troubleshooting.md) | Something is broken. What do I try? |

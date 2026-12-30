@@ -1,6 +1,6 @@
 //! The preset settings fragments (`claude/preset-settings/`), the neutral base and neutral text in
 //! `claude/`, the profile, and `agent-config claude-settings demote`. The preset rules live in the
-//! ps plugin (pavstev/agent-kit) with their tests.
+//! ps plugin (pavstev/harness) with their tests.
 
 #![allow(clippy::unwrap_used, reason = "a test fails by panicking")]
 mod common;

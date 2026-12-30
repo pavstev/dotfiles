@@ -1,4 +1,4 @@
-//! The hand-over to the ps plugin (github.com/pavstev/agent-kit). The plugin now holds the AI
+//! The hand-over to the ps plugin (github.com/pavstev/harness). The plugin now holds the AI
 //! harness: rules, presets, skills, agents, output styles, the guard hooks, the status line and
 //! the Cursor and Opencode config. `dots` only:
 //!
@@ -13,16 +13,19 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 /// The plugin id in `enabledPlugins`.
-pub const PLUGIN: &str = "ps@agent-kit";
+pub const PLUGIN: &str = "ps@harness";
 /// The marketplace repo on GitHub.
-pub const MARKETPLACE: &str = "pavstev/agent-kit";
+pub const MARKETPLACE: &str = "pavstev/harness";
+/// The plugin id and the marketplace name from before the repo was called harness.
+const OLD_PLUGIN: &str = "ps@agent-kit";
+const OLD_MARKETPLACE: &str = "agent-kit";
 
 /// The plugin data folder, where its `ensure` hook puts the binaries.
 pub fn data_dir(home: &Path) -> PathBuf {
     home.join(".claude")
         .join("plugins")
         .join("data")
-        .join("ps-agent-kit")
+        .join("ps-harness")
 }
 
 /// The plugin's launcher: `rust-bin <name> [args]` runs one of its binaries.
@@ -88,14 +91,17 @@ pub fn drop_old_links(repo: &Path, home: &Path) {
     }
 }
 
-/// True when the `claude` CLI lists the ps plugin as installed.
-fn installed() -> bool {
+/// What `claude plugin list --json` prints, or an empty text.
+fn plugin_list() -> String {
     Command::new("claude")
         .args(["plugin", "list", "--json"])
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
-        .is_ok_and(|o| o.status.success() && String::from_utf8_lossy(&o.stdout).contains(PLUGIN))
+        .ok()
+        .filter(|o| o.status.success())
+        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+        .unwrap_or_default()
 }
 
 fn claude_quiet(args: &[&str]) -> bool {
@@ -114,16 +120,34 @@ pub fn ensure_plugin() {
     if std::env::var("DOTS_NO_PLUGIN").is_ok_and(|v| v == "1") || !os::have("claude") {
         return;
     }
-    if installed() {
+    let list = plugin_list();
+    if list.contains(PLUGIN) {
+        drop_old_plugin(&list);
         return;
     }
     // `marketplace add` fails when the marketplace is already known; the install says the rest.
     let _ = claude_quiet(&["plugin", "marketplace", "add", MARKETPLACE]);
     if claude_quiet(&["plugin", "install", PLUGIN]) {
-        ok("installed the ps plugin (ps@agent-kit). Its first session fetches its binaries");
+        ok("installed the ps plugin (ps@harness). Its first session fetches its binaries");
+        drop_old_plugin(&list);
     } else {
         warn(&format!(
             "the ps plugin did not install. Run: claude plugin marketplace add {MARKETPLACE} && claude plugin install {PLUGIN}"
+        ));
+    }
+}
+
+/// Remove the plugin under its old name, once the new one is in: two copies run every hook twice.
+fn drop_old_plugin(list: &str) {
+    if !list.contains(OLD_PLUGIN) {
+        return;
+    }
+    if claude_quiet(&["plugin", "uninstall", OLD_PLUGIN]) {
+        let _ = claude_quiet(&["plugin", "marketplace", "remove", OLD_MARKETPLACE]);
+        ok("removed the old copy of the ps plugin (ps@agent-kit)");
+    } else {
+        warn(&format!(
+            "the old ps plugin is still there. Run: claude plugin uninstall {OLD_PLUGIN}"
         ));
     }
 }

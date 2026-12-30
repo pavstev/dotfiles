@@ -1,6 +1,6 @@
 //! The `agent-config` library: builds `~/.claude/settings.json` from `claude/settings.json` and
 //! the private layer, and holds the modules behind the `dots`, `tools` and `port` binaries. The
-//! AI harness (rules, skills, hooks, Cursor and Opencode config) is the ps plugin: pavstev/agent-kit.
+//! AI harness (rules, skills, hooks, Cursor and Opencode config) is the ps plugin: pavstev/harness.
 use clap::{Parser, Subcommand};
 use serde_json::Value;
 use std::env;
@@ -563,7 +563,7 @@ pub fn claude_settings_demote(home: &Path, dotted: &str) -> i32 {
     about = "Build ~/.claude/settings.json from claude/settings.json and the private layer.",
     long_about = "Build ~/.claude/settings.json from claude/settings.json and the private layer.\n\n\
         Cursor and Opencode config, the rules, skills and hooks come from the ps plugin\n\
-        (github.com/pavstev/agent-kit)."
+        (github.com/pavstev/harness)."
 )]
 pub struct Cli {
     /// Override the dotfiles repo root (defaults to the repo this binary ships in).

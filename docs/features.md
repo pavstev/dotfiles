@@ -17,7 +17,7 @@ this repo. There is no templating engine and no apply step for content changes.
   before its link goes in.
 - **Portable:** macOS, Linux and Windows (Git Bash). Machine-specific parts live in git-ignored
   local files ([Platforms](platforms.md)).
-- **AI-ready:** the Claude Code settings live here. `dots` installs the [ps plugin](https://github.com/pavstev/agent-kit) with the
+- **AI-ready:** the Claude Code settings live here. `dots` installs the [ps plugin](https://github.com/pavstev/harness) with the
   skills, agents, rules and guard hooks, and sets up Cursor and Opencode from it.
 - **One palette:** warm copper on stone, in Ghostty, Starship, fzf, delta and atuin.
 

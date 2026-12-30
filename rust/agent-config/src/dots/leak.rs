@@ -108,7 +108,7 @@ pub fn private_words_at(home: &Path, dir: Option<&Path>) -> Vec<String> {
     for raw in idents {
         let name = raw.trim().to_lowercase();
         let joined: String = name.split_whitespace().collect();
-        for w in [name.clone(), joined] {
+        for w in [name, joined] {
             if w.chars().count() >= 3 && (url.is_empty() || !url.contains(&w)) {
                 push(&mut out, &w);
             }

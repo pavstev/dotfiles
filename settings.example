@@ -16,7 +16,7 @@ PROFILE=""
 # the shared profile every preset except ship-to-main. A preset that is off costs no tokens.
 PRESETS=""
 
-# The ps plugin (pavstev/agent-kit) reads PRESETS, TIMEZONE,
+# The ps plugin (pavstev/harness) reads PRESETS, TIMEZONE,
 # GUARD_OFF, GUARD_SHADOW and SHIP_OWNERS from here when its own /plugin config leaves them empty.
 
 # Your time zone as an IANA name, for example Europe/Berlin. Empty: the system zone.

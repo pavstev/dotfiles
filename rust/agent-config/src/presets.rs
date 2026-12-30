@@ -1,5 +1,5 @@
 //! The opt-in presets: their names, which are on (the `PRESETS` setting) and the profile. The
-//! `dots settings` menu uses it. The ps plugin (pavstev/agent-kit) holds the preset rules and
+//! `dots settings` menu uses it. The ps plugin (pavstev/harness) holds the preset rules and
 //! reads the same `PRESETS` setting. Everything here reads only.
 
 use crate::out::warn;

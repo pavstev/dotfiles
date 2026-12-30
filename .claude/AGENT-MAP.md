@@ -3,7 +3,7 @@
 <!-- For the main thread, before it spawns a helper here. Under 60 lines. -->
 
 `.claude/agents/` holds the agents of this repo only. The shared agents, skills and the guard are
-the ps plugin (pavstev/agent-kit).
+the ps plugin (pavstev/harness).
 
 ## Jobs
 
@@ -19,8 +19,8 @@ the ps plugin (pavstev/agent-kit).
 | Agent | Job and trigger | Tools | Model | Owns |
 |---|---|---|---|---|
 | os-checker | runs `scripts/os-check.sh` before a setup-code commit; hands back each OS's exit line | Bash, Read | sonnet, medium | none |
-| skill-tester | the skill TDD runs (skills now live in pavstev/agent-kit; this agent waits to move there) | Bash, Read, Grep, Glob, scratch Write | sonnet, high | none |
-| transcript-miner | counts and quotes from session transcripts for a harness review (waits to move to pavstev/agent-kit) | Bash, Read, Grep, Glob, Write | sonnet, high | its report |
+| skill-tester | the skill TDD runs (skills now live in pavstev/harness; this agent waits to move there) | Bash, Read, Grep, Glob, scratch Write | sonnet, high | none |
+| transcript-miner | counts and quotes from session transcripts for a harness review (waits to move to pavstev/harness) | Bash, Read, Grep, Glob, Write | sonnet, high | its report |
 
 ## Skills, rules and hooks
 

@@ -2,7 +2,7 @@
 # Map
 
 A plain-git dotfiles repo: shell, terminal and editor config and the Claude Code settings, set up by one script on
-macOS, Linux and Windows. The AI harness (skills, agents, rules, guard) is the ps plugin in pavstev/agent-kit.
+macOS, Linux and Windows. The AI harness (skills, agents, rules, guard) is the ps plugin in pavstev/harness.
 
 ## Folders
 | Path | Holds | Read it when |
@@ -24,7 +24,7 @@ macOS, Linux and Windows. The AI harness (skills, agents, rules, guard) is the p
 ## Find it fast
 - The entry script: `dotfiles` (a shim over the Rust `dots`).
 - The install steps, in order: `rust/agent-config/src/dots/install/mod.rs`.
-- The hand-over to the ps plugin: `rust/agent-config/src/dots/agent_kit.rs`.
+- The hand-over to the ps plugin: `rust/agent-config/src/dots/harness.rs`.
 - Claude settings: `claude/settings.json`.
 - The list of command-line tools: `tools.list`.
 - The OS check: `scripts/os-check.sh`.

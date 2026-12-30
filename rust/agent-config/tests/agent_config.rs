@@ -1,6 +1,6 @@
 //! Command-level tests of `agent-config claude-settings`, run as a process in a temp HOME with a
 //! fake repo (`claude/settings.json`). Cursor and Opencode config moved to the ps plugin
-//! (pavstev/agent-kit) with their tests.
+//! (pavstev/harness) with their tests.
 
 #![allow(clippy::unwrap_used, reason = "a test fails by panicking")]
 mod common;

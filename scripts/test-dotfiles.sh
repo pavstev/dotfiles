@@ -508,6 +508,29 @@ else
   [[ "$(grep -c 'private words: none set' "$T/pw.out")" -ge 1 ]] && pass "private words: an empty list prints a warning" || bad "private words: no warning for an empty list: $(cat "$T/pw.out")"
 fi
 
+# 18. A machine with the ps plugin under its old name (agent-kit) moves to harness, once.
+FC="$T/fakeclaude"; mkdir -p "$FC"
+cat >"$FC/claude" <<'EOF'
+#!/bin/sh
+echo "$*" >>"$FAKE_CALLS"
+case "$1 $2" in
+  "plugin list") cat "$FAKE_LIST" ;;
+  "plugin install") printf '[{"id":"ps@harness"},{"id":"ps@agent-kit"}]\n' >"$FAKE_LIST"; exit "${FAKE_INSTALL:-0}" ;;
+  "plugin uninstall") printf '[{"id":"ps@harness"}]\n' >"$FAKE_LIST" ;;
+esac
+EOF
+chmod +x "$FC/claude"
+move() { : >"$T/calls"; run "$1" DOTS_NO_PLUGIN=0 PATH="$FC:$PATH" FAKE_CALLS="$T/calls" FAKE_LIST="$T/plugins.json" "${@:2}"; }
+printf '[{"id":"ps@agent-kit"}]\n' >"$T/plugins.json"
+move move0.log FAKE_INSTALL=1
+grep -q 'plugin uninstall' "$T/calls" && bad "harness move: the old plugin went although the new one failed" || pass "harness move: a failed install keeps the old plugin"
+printf '[{"id":"ps@agent-kit"}]\n' >"$T/plugins.json"
+move move1.log
+grep -q 'plugin install ps@harness' "$T/calls" && pass "harness move: the new plugin is installed" || bad "harness move: no install of ps@harness"
+grep -q 'plugin uninstall ps@agent-kit' "$T/calls" && grep -q 'marketplace remove agent-kit' "$T/calls" && pass "harness move: the old plugin and marketplace go" || bad "harness move: the old plugin stays"
+move move2.log
+grep -qE 'plugin (install|uninstall)' "$T/calls" && bad "harness move: a second run installs or removes again" || pass "harness move: a second run changes nothing"
+
 if [[ "$fails" -eq 0 ]]; then printf 'ALL PASS (%d checks)\n' "$passes"; exit 0; fi
 KEEP=1
 printf '%d of %d check(s) failed\n' "$fails" "$((fails + passes))"

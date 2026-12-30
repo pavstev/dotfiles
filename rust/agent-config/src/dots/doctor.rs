@@ -1,7 +1,7 @@
 //! `dots doctor`: one line per check, `PASS <name>` or `FAIL <name>: <why>`. Exit 1 on any FAIL.
 //!
 //! It only reads. A FAIL line names the fix. The AI harness (rules, skills, hooks) is the ps
-//! plugin (pavstev/agent-kit): the `plugin` check only says it is installed and has its binaries.
+//! plugin (pavstev/harness): the `plugin` check only says it is installed and has its binaries.
 
 use super::leak as gc;
 use super::os;
@@ -88,7 +88,7 @@ fn links(repo: &Path, home: &Path) -> Result<(), String> {
         }
     }
     // The AI files come from the ps plugin now: an old link into claude/ would load them twice.
-    for p in super::agent_kit::old_links(repo, home) {
+    for p in super::harness::old_links(repo, home) {
         let rel = p.strip_prefix(home).unwrap_or(&p);
         bad.push(format!("~/{} (an old link)", rel.display()));
     }
@@ -114,11 +114,11 @@ fn settings_built(home: &Path) -> Result<(), String> {
         .map_err(|_| "~/.claude/settings.json is not valid JSON. Run: dots".to_string())?;
     let on = v
         .get("enabledPlugins")
-        .and_then(|p| p.get(super::agent_kit::PLUGIN));
+        .and_then(|p| p.get(super::harness::PLUGIN));
     if on != Some(&Value::Bool(true)) {
         return Err(format!(
             "the ps plugin ({}) is not on in ~/.claude/settings.json. Run: dots",
-            super::agent_kit::PLUGIN
+            super::harness::PLUGIN
         ));
     }
     let hooks = v.get("hooks").map(ToString::to_string).unwrap_or_default();
@@ -132,7 +132,7 @@ fn settings_built(home: &Path) -> Result<(), String> {
 
 /// The ps plugin fetched its binaries into its data folder (its first session does).
 fn plugin(home: &Path) -> Result<(), String> {
-    let bin = super::agent_kit::data_dir(home).join("bin");
+    let bin = super::harness::data_dir(home).join("bin");
     let exe = if os::is_windows() {
         "agent-config.exe"
     } else {

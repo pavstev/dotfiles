@@ -104,7 +104,7 @@ fn fixture(tag: &str) -> Fx {
         &fx.repo.join("claude/settings.json"),
         r#"{"theme": "dark"}"#,
     );
-    let bin = fx.home.join(".claude/plugins/data/ps-agent-kit/bin");
+    let bin = fx.home.join(".claude/plugins/data/ps-harness/bin");
     wr(&bin.join("rust-bin"), "# fake launcher\n");
     wr(&bin.join(exe("agent-config")), "bin\n");
     // the Rust crate: sources first, bins after
@@ -125,7 +125,7 @@ fn fixture(tag: &str) -> Fx {
     // the built settings, with the plugin on (the `claude plugin install` of `dots` adds it)
     wr(
         &fx.home.join(".config/dotfiles/claude-settings.json"),
-        r#"{"enabledPlugins": {"ps@agent-kit": true}}"#,
+        r#"{"enabledPlugins": {"ps@harness": true}}"#,
     );
     assert_eq!(fx.ac(&["claude-settings", "build"]).0, 0);
     // a clean tracked tree
@@ -342,19 +342,15 @@ fn doctor_settings_need_the_plugin_and_no_old_guard_hooks() {
     fs::write(&live, v.to_string()).unwrap();
     assert!(fx.get("settings-built").unwrap_err().contains("old guard"));
     v.as_object_mut().unwrap().remove("hooks");
-    v["enabledPlugins"]["ps@agent-kit"] = serde_json::json!(false);
+    v["enabledPlugins"]["ps@harness"] = serde_json::json!(false);
     fs::write(&live, v.to_string()).unwrap();
-    assert!(
-        fx.get("settings-built")
-            .unwrap_err()
-            .contains("ps@agent-kit")
-    );
+    assert!(fx.get("settings-built").unwrap_err().contains("ps@harness"));
 }
 
 #[test]
 fn doctor_plugin_needs_its_binaries_and_old_links_fail() {
     let fx = fixture("doctor-plugin-bins");
-    let bin = fx.home.join(".claude/plugins/data/ps-agent-kit/bin");
+    let bin = fx.home.join(".claude/plugins/data/ps-harness/bin");
     fs::remove_file(bin.join(exe("agent-config"))).unwrap();
     assert!(
         fx.get("plugin")

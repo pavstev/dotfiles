@@ -20,11 +20,11 @@ How to change things, set the looks, and uninstall.
 | Claude settings (`claude/settings.json`) | the repo base for everyone; your own keys go in `~/.config/dotfiles/claude-settings.json` | `dots` (it builds `~/.claude/settings.json`) |
 | Share a key Claude saved for you | `scripts/agent-config claude-settings promote <key>` (e.g. `permissions.allow`) | commit `claude/settings.json` |
 | Block a tool Claude never uses | add its bare name, or `mcp__<server>__*`, to `permissions.deny` in `claude/settings.json`. A connector has two names: its ID in the app, `claude_ai_<Name>` in the terminal. In the desktop app a denied tool still shows in the tool list (a call is only blocked), so turn an unused connector off in the app to save its tokens | `dots`, then the next session (a deny beats every allow) |
-| Claude, Cursor and Opencode rules, skills, agents, hooks, MCP | the [ps plugin](https://github.com/pavstev/agent-kit) | a new Claude Code session; `dots` for Cursor and Opencode |
-| Opencode rules, agents, permissions, theme | the [ps plugin](https://github.com/pavstev/agent-kit) | `dots` (runs the plugin's `agent-config opencode`) |
+| Claude, Cursor and Opencode rules, skills, agents, hooks, MCP | the [ps plugin](https://github.com/pavstev/harness) | a new Claude Code session; `dots` for Cursor and Opencode |
+| Opencode rules, agents, permissions, theme | the [ps plugin](https://github.com/pavstev/harness) | `dots` (runs the plugin's `agent-config opencode`) |
 | Machine-local | `~/.config/zsh/local.zsh`, `~/.gitconfig.local`, `Brewfile.local` | new shell |
 | Which habits are on (presets), time zone, theme, looks | `dots settings` (`PRESETS`, `TIMEZONE`, `THEME`, `LOOKS`) | `dots` refreshes the links and files; `dots doctor` checks them |
-| A new preset | the [ps plugin](https://github.com/pavstev/agent-kit) (`plugins/ps/presets/<name>/rules.md`); a settings part goes in `claude/preset-settings/<name>.json` here | a new Claude Code session, then `dots` |
+| A new preset | the [ps plugin](https://github.com/pavstev/harness) (`plugins/ps/presets/<name>/rules.md`); a settings part goes in `claude/preset-settings/<name>.json` here | a new Claude Code session, then `dots` |
 | Settings: git name, profile, Cursor MCP, Opencode MCP, Opencode projects, Java, steps to skip, private words and rules | `dots settings` (kept in `~/.config/dotfiles`, never in git; all names in `settings.example`) | at once (Java: new shell) |
 
 ## Looks: Starship, editor settings and the Nerd Font
@@ -65,4 +65,4 @@ It asks once (`-y` skips the question). Then it:
 It leaves these, on purpose: the repo, the tools (mise, Homebrew apps, Oh My Zsh, toolchains),
 your settings in `~/.config/dotfiles`, `~/.claude/settings.json` (a real file that holds your
 own keys), and the ps plugin with the Cursor and Opencode config it wrote (remove it with
-`claude plugin uninstall ps@agent-kit`). Delete them by hand if you want them gone. Running it twice is safe.
+`claude plugin uninstall ps@harness`). Delete them by hand if you want them gone. Running it twice is safe.

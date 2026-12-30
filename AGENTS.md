@@ -24,9 +24,9 @@ Each file's header says what it does. The rows below hold a gotcha.
   `claude/preset-settings/<preset>.json` of the presets that are on, then the private layer).
 - The AI harness is not here. Rules, presets, skills, agents, output styles, the guard hooks, the
   status line and the Cursor and Opencode config are the `ps` plugin in
-  [pavstev/agent-kit](https://github.com/pavstev/agent-kit). `dots` installs it with the `claude`
+  [pavstev/harness](https://github.com/pavstev/harness). `dots` installs it with the `claude`
   CLI, removes the old links into `claude/`, and runs the plugin's `agent-config` for Cursor and
-  Opencode (`rust/agent-config/src/dots/agent_kit.rs`). The plugin keeps `~/.claude/hooks` as a
+  Opencode (`rust/agent-config/src/dots/harness.rs`). The plugin keeps `~/.claude/hooks` as a
   link to its binaries, so `~/.claude/hooks/rust-bin` still works.
 - `scripts/agent-config`: a shim over the Rust build. With no binary and no `cargo` it says
   "Run: dots" and exits 127.
@@ -72,7 +72,7 @@ Accepted for now:
 ## Cursor and Opencode
 
 Their rules, agents, hooks and skill links come from the ps plugin
-([pavstev/agent-kit](https://github.com/pavstev/agent-kit), its `docs/cursor-port.md` and
+([pavstev/harness](https://github.com/pavstev/harness), its `docs/cursor-port.md` and
 `docs/opencode-port.md`). Step `60-cursor` installs the Cursor CLI and the editor extensions and
 then runs the plugin's `agent-config cursor`; `dots` runs its `agent-config opencode`. Before the
 plugin's first Claude Code session it has no binaries, and both only say so.
@@ -164,10 +164,9 @@ config.
   block the words in `PRIVATE_PROJECTS` and `PRIVATE_WORDS`, the git name and email,
   and home paths. Whole hosts in `PUBLIC_HOSTS` are exempt; paths never are.
 - **Story page:** https://stevanpavlovic.com/work/dotfiles tells this repo's story and is the GitHub
-  homepage of the repo. It reads the repo from GitHub at build: `home/**`, `claude/settings.json`
-  and `rust/agent-config/Cargo.toml`. Moving one of them breaks the page build on purpose. The
-  skills, agents, presets, output styles and guard check ids it showed moved to the ps plugin, so
-  the page's reader of those paths needs the same move (in the site repo).
+  homepage of the repo. It reads two repos from GitHub at build: here `home/**` and
+  `rust/agent-config/Cargo.toml`; in pavstev/harness the skills, agents, presets, output styles,
+  hooks and guard check ids. Moving one of them breaks the page build on purpose.
 - **Theme:** warm Claude copper-on-stone. Refine it; never swap palettes.
 - **Idempotent and safe:** steps detect and skip what is installed, back up config before
   overriding, and warn and continue on failure.

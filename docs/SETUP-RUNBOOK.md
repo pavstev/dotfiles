@@ -80,7 +80,7 @@ minutes on a Mac and 5 to 10 on Windows.
 
 ## 4. Presets and settings
 
-Presets are opt-in working habits from the ps plugin. What each one does: [Presets](https://github.com/pavstev/agent-kit/tree/main/docs/presets).
+Presets are opt-in working habits from the ps plugin. What each one does: [Presets](https://github.com/pavstev/harness/tree/main/docs/presets).
 `ship-to-main` is off by default: a push to a work repo's main can hurt.
 
 `[ASK]` Ask these together:
